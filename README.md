@@ -4,7 +4,7 @@
 
 ![BOM LLM](images/bomllm_promo_00001_.png)
 
-**BOM LLM v18.0.0 — Fleet Sync & Documentation Release: GOD CONFIG v12, GOD BLUEPRINT v8, LiteLLM v1.108.13 LTS, BOM AI Pro GGUF, Gateway rc3, IRON 57+ Rules**
+**BOM LLM v18.0.0 — Fleet Sync & Documentation Release: GOD CONFIG v12, GOD BLUEPRINT v8, LiteLLM v1.111.0, BOM AI Pro GGUF, Gateway rc3, IRON 57+ Rules**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Fleet Status](https://img.shields.io/badge/Fleet-8%2F8%20Verified-brightgreen)]()
@@ -12,7 +12,7 @@
 [![GOD CONFIG](https://img.shields.io/badge/GOD%20CONFIG-v12.0-blue)]()
 [![Open WebUI](https://img.shields.io/badge/Open%20WebUI-v0.13.5-blueviolet)]()
 [![IRON Rules](https://img.shields.io/badge/IRON%20Rules-57%2B-red)]()
-[![LiteLLM](https://img.shields.io/badge/LiteLLM-v1.108.13-9cf)]()
+[![LiteLLM](https://img.shields.io/badge/LiteLLM-v1.111.0-9cf)]()
 [![Thai NLP](https://img.shields.io/badge/Thai%20NLP-Gate%2020%2F20-green)]()
 [![Self Hosted](https://img.shields.io/badge/Self--Hosted-%240.54%2Fday-orange)]()
 [![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97-Model%20Card-yellow)](https://huggingface.co/bomllm/turbo-thai-config)
@@ -386,9 +386,9 @@ cd bomllm
 | Machine | Role | Key Specs |
 |---------|------|-----------|
 | Mac Mini M4 Pro | Brain (Primary Inference) | 48GB, Ollama 0.40.16 fleet daemon, TURBO-Fable + MiMo Q4, MLX nvfp4; M5 Ultra 512GB on order |
-| C2 VPS Singapore | Gateway (Frontend) | Docker, OWUI v0.13.5, LiteLLM 1.108.13 LTS, Valkey 9.1.3, SearXNG |
+| C2 VPS Singapore | Gateway (Frontend) | Docker 29.10.1, OWUI v0.13.5, LiteLLM 1.111.0, Valkey 9.1.4, SearXNG |
 | UA Ubuntu | Primary Inference + Staging | 123Gi, RTX 5080 16GB + RTX 5060 Ti 16GB, Ollama 0.40.14, gpt-oss-120b, LiteLLM 1.108.13 |
-| AM4 Ubuntu | ComfyUI Primary + Hub | 121Gi, RTX 5080 + iGPU, Ollama 0.40.13, ComfyUI v0.45.0 x2, LiteLLM 1.108.13, hub services |
+| AM4 Ubuntu | ComfyUI Primary + Hub | 121Gi, RTX 5080 + iGPU, Ollama 0.40.13, ComfyUI v0.45.0 x2, LiteLLM 1.111.0, Qdrant 1.20.2, hub services |
 | i9 Windows | GPU Worker | 128GB, 2x RTX 5060 Ti, ComfyUI v0.45.0 (8188/8189/8190), TTS, Music, EA |
 | AM5 Windows | Coding + Render | zcode GLM-5.3, ComfyUI 3rd worker |
 | NAS DS725+ | Infra | comfy-router, monitoring, n8n, backups |
@@ -407,7 +407,7 @@ cd bomllm
 | NAS | Hub relay + n8n | — | ✅ |
 | CAT | Web hosting (DirectAdmin) | — | ✅ |
 
-Production pipeline: OWUI v0.13.5 → LiteLLM v1.108.13 LTS → llm-smart → gpt-oss-120b
+Production pipeline: OWUI v0.13.5 → LiteLLM v1.111.0 → llm-smart → gpt-oss-120b
 
 ## QC System (AM4)
 
@@ -420,10 +420,10 @@ Deployed Oct 31 — 10/10 PASS:
 ## Pinned Versions
 
 - OWUI: v0.13.5
-- LiteLLM: v1.108.13 LTS (⛔ v1.107.0 COMPROMISED; 1.109.x forbidden line)
-- Valkey: 9.1.3
+- LiteLLM: v1.111.0 on C2 + AM4 (⛔ v1.107.0 COMPROMISED)
+- Valkey: 9.1.4
 - Ollama: 0.40.16 (Mac fleet daemon), 0.40.15 (i9), 0.40.14 (UA), 0.40.13 (AM4) — unifying on 0.40.16
-- Qdrant: v1.20.0
+- Qdrant: v1.20.2
 - ComfyUI: v0.45.0 (fleet-wide, incl. i9:8189)
 - Cloudflared (Mac): v2026.10.7
 - BOM AI: v2.1.9 (Pro = GGUF Q4_K_M)

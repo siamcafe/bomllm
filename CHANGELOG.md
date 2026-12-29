@@ -1,5 +1,23 @@
 # Changelog
 
+## v19.0.0 (2026-12-29)
+
+### Model
+- Production model of `qwen38-uni` changed from TURBO-Fable 27B to OpenThai2.2-Qwen4-35b-a3b by iApp Technology (NVFP4, Ollama MLX) on Dec 18; API name unchanged
+- First week against the week before: thai-chat 26.7 -> 61.0 tok/s (median), bom-writer p95 207.7 -> 109.3 s, answers with a Chinese character 103 of 5,856 -> 0 of 4,558
+- Internal quiz of 100 questions: 92 (old model 96)
+- num_ctx 16384, num_predict 8192
+- Known issue: about 1 in 100 long writer answers repeats itself until the length cap
+
+### Infrastructure
+- LiteLLM 1.111.0 -> 1.113.7 and Valkey 9.1.4 -> 9.1.5 on C2; Ollama 0.40.24 on the Mac; Qdrant 1.20.4 on AM4; Docker 29.10.2
+- A 4 TB NVMe drive hung on Dec 26: 165 folders (763 GB) rescued, second copy of the training data on another machine
+
+### Documentation
+- README, badges, poster, fleet tables and the Hugging Face card updated together
+- AM4 GPU entry corrected to 2x RTX 5060 Ti
+- API docs page: web chat login is email + password
+
 ## v18.0.0 (2026-11-14)
 
 ### Infrastructure

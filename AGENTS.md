@@ -1,11 +1,11 @@
 # bomllm AGENTS.md — safety constraints (survive compaction)
 
-## Fleet state (2026-11-14, release v18.0.0)
+## Fleet state (2026-12-29, release v19.0.0)
 - 8 machines: C2, UA, AM4, NAS, i9, Mac, CAT, CB1 (+ AM5 command station, not counted)
-- RAM 1,200+ GB total; 8 GPUs (UA 5080+5060Ti, AM4 5080+iGPU, i9 5060Ti x2, AM5 4060)
-- LiteLLM 1.108.8 LTS (C2/UA/AM4, applied 2026-11-14; 1.107.0 COMPROMISED/BANNED; 1.109.x forbidden)
-- OWUI v0.13.3 (C2, UA, AM4, Mac); ComfyUI v0.45.0 fleet (i9:8189 upgraded 2026-11-14)
-- Ollama 0.40.13-0.40.16 (unifying on 0.40.16; Mac fleet daemon 0.40.16)
+- RAM 1,200+ GB total; 8 GPUs (UA 5080+5060Ti, AM4 2x 5060Ti, i9 5060Ti x2, AM5 4060)
+- LiteLLM 1.113.7 (C2), 1.111.0 (AM4); 1.107.0 COMPROMISED/BANNED
+- OWUI v0.13.5 (C2); ComfyUI v0.45.0 fleet (i9:8189 upgraded 2026-11-14)
+- Ollama 0.40.24 (Mac, production); qwen38-uni = OpenThai2.2-Qwen4-35b-a3b NVFP4
 - keep_alive "24h" everywhere — NEVER "-1" (incident #33)
 - BOM AI v2.1.8 — Pro = 709-L 27B GGUF Q4_K_M all platforms (Mac keeps MLX nvfp4)
 - Gateway rc3: stream resume, 0/272 Han-cut rate; web search default OFF

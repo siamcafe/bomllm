@@ -1,10 +1,10 @@
 # BOM LLM — Self-Hosted Thai AI Infrastructure
 
-![BOM LLM v18.0.0](images/poster_v18.png)
+![BOM LLM v19.0.0](images/poster_v19.png)
 
 ![BOM LLM](images/bomllm_promo_00001_.png)
 
-**BOM LLM v18.0.0 — Fleet Sync & Documentation Release: GOD CONFIG v12, GOD BLUEPRINT v8, LiteLLM v1.111.0, BOM AI Pro GGUF, Gateway rc3, IRON 57+ Rules**
+**BOM LLM v19.0.0 — OpenThai 2.2 in Production: Qwen4-35B-A3B on a Mac Mini, LiteLLM v1.113.7, Ollama 0.40.24**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Fleet Status](https://img.shields.io/badge/Fleet-8%2F8%20Verified-brightgreen)]()
@@ -12,18 +12,18 @@
 [![GOD CONFIG](https://img.shields.io/badge/GOD%20CONFIG-v12.0-blue)]()
 [![Open WebUI](https://img.shields.io/badge/Open%20WebUI-v0.13.5-blueviolet)]()
 [![IRON Rules](https://img.shields.io/badge/IRON%20Rules-57%2B-red)]()
-[![LiteLLM](https://img.shields.io/badge/LiteLLM-v1.111.0-9cf)]()
-[![Thai NLP](https://img.shields.io/badge/Thai%20NLP-Gate%2020%2F20-green)]()
+[![LiteLLM](https://img.shields.io/badge/LiteLLM-v1.113.7-9cf)]()
+[![Thai output](https://img.shields.io/badge/Han%20leak-0%20of%204%2C558%20answers-green)]()
 [![Self Hosted](https://img.shields.io/badge/Self--Hosted-%240.54%2Fday-orange)]()
 [![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97-Model%20Card-yellow)](https://huggingface.co/bomllm/turbo-thai-config)
 
-**The fleet today (Nov 14, 2026): 8 machines · RAM 1,200+ GB · 8 GPUs · Tailscale-meshed · 34 incidents survived · 57+ IRON rules.**
+**The fleet today (Dec 29, 2026): 8 machines · RAM 1,200+ GB · 8 GPUs · Tailscale-meshed · 34 incidents survived · 57+ IRON rules.**
 
 I replaced $50/day of cloud LLM bills with a Mac Mini on my desk running at $0.54/day measured electricity.
 It now does **inference, coding, image generation, voice synthesis, music, and live streaming** — all self-hosted.
 
-One **Mac Mini M4 Pro 48GB** runs TURBO-Fable (27.78B nvfp4 MLX) at **17–20 tok/s** (avg 18.5, verified 2026-10-25).
-A **MiMo-V2.6 Q4 (9B)** runs alongside at **37 tok/s** for local coding drafts.
+One **Mac Mini M4 Pro 48GB** runs OpenThai 2.2 (Qwen4-35B-A3B, nvfp4 MLX) at a median **61 tok/s** for Thai chat (real traffic, Dec 18-25, 2026).
+A **MiMo-V2.6 Q4 (9B)** was benchmarked on it for local coding drafts (results below).
 **GLM-5.3** on cloud handles production coding with 71/72 benchmark score.
 An i9 with 2× RTX 5060 Ti renders images (ComfyUI + FLUX), Thai voice (SiangTTS), and music (YuE2 + ACE-Step).
 Everything meshes over **Tailscale**; public HTTPS via **Cloudflare Tunnel**; every API key-gated.
@@ -33,6 +33,26 @@ This is not a demo. This is the exact stack that answers my customers every day.
 ## Architecture
 
 Full fleet architecture and policies live in [BLUEPRINT.md](BLUEPRINT.md) (GOD BLUEPRINT v8.0 — full fleet survey, priority matrix, evidence contract + v8.1 addendum: Pro GGUF tier, gateway rc3 stream resume, web search default OFF) and [HOWTO.md](HOWTO.md) (GOD HOW-TO v5.0 — install/deploy steps, Ollama pull commands, daily sweeps, incident recipes §3.8-§3.17). Locked generation parameters: [GOD_CONFIG.md](GOD_CONFIG.md) (v12.0 — keep_alive "24h" everywhere, never -1).
+
+## What's New in v19.0.0 — 🇹🇭 OpenThai 2.2 in Production (Dec 29, 2026)
+
+![BOM LLM v19 poster](images/poster_v19.png)
+
+- **New production model** — `qwen38-uni` now serves **[OpenThai2.2-Qwen4-35b-a3b](https://huggingface.co/iapp/OpenThai2.2-Qwen4-35b-a3b)** by iApp Technology (NVFP4, Ollama MLX) on the same Mac Mini M4 Pro 48GB since Dec 18. The API name did not change, so no client had to change
+- **Measured in the first week of real traffic** (Dec 18-25, against the week before):
+
+| Metric | TURBO-Fable 27B | OpenThai 2.2 |
+|--------|-----------------|--------------|
+| `thai-chat` median speed | 26.7 tok/s | **61.0 tok/s** |
+| `bom-writer` p95 latency | 207.7 s | **109.3 s** |
+| Answers with a Chinese character | 103 of 5,856 | **0 of 4,558** |
+| Internal quiz, 100 questions | **96** | 92 (Q4_K_M build on CPU, before the switch) |
+
+- **Known limits** — the new model scored lower on our small quiz, and about 1 in 100 long writer answers repeats itself until the length cap; those answers are thrown away and written again
+- **num_ctx 16384 / num_predict 8192** for production (was 8192 / 4096); sampling values stay locked
+- **LiteLLM 1.113.7** and **Valkey 9.1.5** on C2, **Ollama 0.40.24** on the Mac, **Qdrant 1.20.4** on AM4, **Docker 29.10.2** on C2, UA, AM4 and CB1
+- **Storage failure survived** — a 4 TB NVMe drive hung on Dec 26; 763 GB in 165 folders were rescued, and the training data has a second copy on another machine
+- **Next** — Mac Studio M5 Ultra 512GB (delivery late January 2027): day-0 blueprint, model exam and a local spec-writer tool are ready and tested against mocks
 
 ## What's New in v18.0.0 — 📦 Fleet Sync & Documentation Release (Nov 14, 2026)
 
@@ -177,7 +197,7 @@ keep_alive policy: `"24h"` on every route — models stay warm; `-1` is FORBIDDE
 
 ### Previous: v6 — 🇹🇭 TURBO-Fable Release (Oct 25, 2026)
 
-**Current production model: TURBO-Fable**
+**Production model from Oct 25 to Dec 18, 2026: TURBO-Fable** (replaced by OpenThai 2.2 in v19)
 `DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NM-DAU`
 
 | Spec | Value |
@@ -269,8 +289,8 @@ Locked generation parameters for all production models:
 | top_k | 20 | Focused vocabulary |
 | repeat_penalty | 1.0 | No repetition bias |
 | presence_penalty | 0.0 | ⛔ CRITICAL — 1.5 causes Han leak |
-| num_predict | 4096 | Max generation length |
-| num_ctx | 8192 | Context window |
+| num_predict | 8192 | Max generation length |
+| num_ctx | 16384 | Context window |
 
 ⛔ **DO NOT change presence_penalty from 0.0** — values >0 cause Chinese character leakage in Thai responses.
 
@@ -294,19 +314,19 @@ flowchart TB
 
     subgraph VPS["VPS — Singapore (Debian 12, Docker)"]
         OW["Open WebUI v0.13.5"]
-        LL["LiteLLM proxy 1.108.3<br/>(routing, virtual keys, budgets, fallback)"]
+        LL["LiteLLM proxy 1.113.7<br/>(routing, virtual keys, budgets, fallback)"]
         PG[("Postgres 16")]
-        QD[("Qdrant 1.20.0")]
-        VY[("Valkey 8")]
+        QD[("Qdrant 1.20.4 (on AM4)")]
+        VY[("Valkey 9.1.5")]
         SX["SearXNG (localhost only)"]
     end
 
     TS{"Tailscale mesh VPN"}
 
     subgraph MAC["Mac Mini M4 Pro 48GB — 'the brain'"]
-        OL["Ollama 0.40.14 (MLX backend)"]
-        M1["Fable 732 (27B nvfp4)<br/>~21 tok/s · MTP 2-3×"]
-        MIMO["MiMo-V2.6 Q4 (9B)<br/>37 tok/s · coding drafts"]
+        OL["Ollama 0.40.24 (MLX backend)"]
+        M1["OpenThai 2.2 (Qwen4-35B-A3B nvfp4)<br/>61 tok/s median, thai-chat"]
+        MIMO["MiMo-V2.6 Q4 (9B)<br/>benchmarked · coding drafts"]
         EMB["bge-m3 embeddings"]
     end
 
@@ -385,20 +405,20 @@ cd bomllm
 
 | Machine | Role | Key Specs |
 |---------|------|-----------|
-| Mac Mini M4 Pro | Brain (Primary Inference) | 48GB, Ollama 0.40.16 fleet daemon, TURBO-Fable + MiMo Q4, MLX nvfp4; M5 Ultra 512GB on order |
-| C2 VPS Singapore | Gateway (Frontend) | Docker 29.10.1, OWUI v0.13.5, LiteLLM 1.111.0, Valkey 9.1.4, SearXNG |
+| Mac Mini M4 Pro | Brain (Primary Inference) | 48GB, Ollama 0.40.24, OpenThai 2.2 (Qwen4-35B-A3B), MLX nvfp4; M5 Ultra 512GB on order |
+| C2 VPS Singapore | Gateway (Frontend) | Docker 29.10.2, OWUI v0.13.5, LiteLLM 1.113.7, Valkey 9.1.5, SearXNG |
 | UA Ubuntu | Primary Inference + Staging | 123Gi, RTX 5080 16GB + RTX 5060 Ti 16GB, Ollama 0.40.14, gpt-oss-120b, LiteLLM 1.108.13 |
-| AM4 Ubuntu | ComfyUI Primary + Hub | 121Gi, RTX 5080 + iGPU, Ollama 0.40.13, ComfyUI v0.45.0 x2, LiteLLM 1.111.0, Qdrant 1.20.2, hub services |
+| AM4 Ubuntu | ComfyUI Primary + Hub | 121Gi, 2x RTX 5060 Ti 16GB, ComfyUI x2, LiteLLM 1.111.0, Qdrant 1.20.4, hub services |
 | i9 Windows | GPU Worker | 128GB, 2x RTX 5060 Ti, ComfyUI v0.45.0 (8188/8189/8190), TTS, Music, EA |
 | AM5 Windows | Coding + Render | zcode GLM-5.3, ComfyUI 3rd worker |
 | NAS DS725+ | Infra | comfy-router, monitoring, n8n, backups |
 | CAT Server | Web Hosting | DirectAdmin, 5 WordPress sites, MySQL |
 
-## Fleet Status (Nov 14, 2026)
+## Fleet Status (Dec 29, 2026)
 
 | Machine | Role | Ollama | Status |
 |---------|------|--------|--------|
-| Mac Mini M4 Pro | Production qwen38-uni | 0.40.16 | ✅ LIVE |
+| Mac Mini M4 Pro | Production qwen38-uni (OpenThai 2.2) | 0.40.24 | ✅ LIVE |
 | Ubuntu AI (UA) | gpt-oss-120b + ComfyUI | 0.40.14 | ✅ |
 | AM4 | QC Stack + Hub | 0.40.13 | ✅ |
 | C2 (Contabo) | OWUI + LiteLLM | — | ✅ |
@@ -407,7 +427,7 @@ cd bomllm
 | NAS | Hub relay + n8n | — | ✅ |
 | CAT | Web hosting (DirectAdmin) | — | ✅ |
 
-Production pipeline: OWUI v0.13.5 → LiteLLM v1.111.0 → llm-smart → gpt-oss-120b
+Production pipeline: OWUI v0.13.5 → LiteLLM v1.113.7 → Mac Mini (Ollama 0.40.24) → OpenThai 2.2 · second route on UA: llm-smart → gpt-oss-120b
 
 ## QC System (AM4)
 
@@ -420,10 +440,10 @@ Deployed Oct 31 — 10/10 PASS:
 ## Pinned Versions
 
 - OWUI: v0.13.5
-- LiteLLM: v1.111.0 on C2 + AM4 (⛔ v1.107.0 COMPROMISED)
-- Valkey: 9.1.4
-- Ollama: 0.40.16 (Mac fleet daemon), 0.40.15 (i9), 0.40.14 (UA), 0.40.13 (AM4) — unifying on 0.40.16
-- Qdrant: v1.20.2
+- LiteLLM: v1.113.7 on C2, v1.111.0 on AM4 (⛔ v1.107.0 COMPROMISED)
+- Valkey: 9.1.5
+- Ollama: 0.40.24 (Mac, production)
+- Qdrant: v1.20.4
 - ComfyUI: v0.45.0 (fleet-wide, incl. i9:8189)
 - Cloudflared (Mac): v2026.10.7
 - BOM AI: v2.1.9 (Pro = GGUF Q4_K_M)
@@ -445,15 +465,22 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Keywords
 
-`Thai LLM` `self-hosted AI` `Mac Mini M4 Pro` `BOM AI v2.1.9` `GGUF Q4_K_M` `gateway rc3` `local inference` `TURBO-Fable` `BOM LLM` `Thai NLP` `fleet management` `ComfyUI` `FLUX` `open-source AI` `MLX` `Ollama` `LiteLLM` `Open WebUI` `GOD CONFIG` `production AI` `self-hosted ChatGPT alternative` `Thai language model` `low-cost AI inference` `IRON rules` `AI operations` `fleet automation`
+`Thai LLM` `self-hosted AI` `Mac Mini M4 Pro` `BOM AI v2.1.9` `GGUF Q4_K_M` `gateway rc3` `local inference` `OpenThai` `Qwen4` `TURBO-Fable` `BOM LLM` `Thai NLP` `fleet management` `ComfyUI` `FLUX` `open-source AI` `MLX` `Ollama` `LiteLLM` `Open WebUI` `GOD CONFIG` `production AI` `self-hosted ChatGPT alternative` `Thai language model` `low-cost AI inference` `IRON rules` `AI operations` `fleet automation`
 
 ## 🇹🇭 ภาษาไทย
 
-**BOM LLM v18.0.0 — Fleet Sync & Documentation Release**
+**BOM LLM v19.0.0 — OpenThai 2.2 in Production**
 
 แทนที่ค่า API คลาวด์ \$50/วัน ด้วย Mac Mini บนโต๊ะ \$0.54/วัน (ค่าไฟจริง)
 
-**v18.0.0 ใหม่:**
+**v19.0.0 ใหม่ (29 ธ.ค. 2026):**
+- เปลี่ยนโมเดลหลักเป็น OpenThai 2.2 (Qwen4-35B-A3B) ของ iApp Technology บน Mac Mini เครื่องเดิม ชื่อเรียก qwen38-uni เท่าเดิม
+- แชทไทยเร็วขึ้นจาก 26.7 เป็น 61.0 tok/s · อักษรจีนหลุด 0 จาก 4,558 คำตอบจริงในสัปดาห์แรก (เดิม 103 จาก 5,856)
+- ข้อจำกัดที่รู้: ข้อสอบภายใน 100 ข้อได้ 92 (โมเดลเดิม 96) และงานเขียนยาวราว 1 ใน 100 ยังวนซ้ำ ระบบทิ้งแล้วเขียนใหม่
+- LiteLLM 1.113.7 + Ollama 0.40.24 (Mac) + Valkey 9.1.5 + Qdrant 1.20.4
+- ดิสก์ 4 TB ค้างเมื่อ 26 ธ.ค. กู้ข้อมูลได้ครบ 165 โฟลเดอร์ (763 GB)
+
+**v18.0.0 ก่อนหน้า:**
 - ซิงก์ GOD CONFIG v12 + GOD BLUEPRINT v8 เข้า repo — keep_alive "24h" ทุกเส้นทาง (ห้าม -1)
 - สแกนลึก Grok 8 เครื่อง / 462 ไฟล์ แก้ 8 จุด — ลบ typhoon25-content ถาวร
 - LiteLLM 1.108.8 LTS + ComfyUI v0.45.0 + Ollama 0.40.16
